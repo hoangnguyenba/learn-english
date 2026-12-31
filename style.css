@@ -68,3 +68,11 @@ button:disabled { opacity: .5; cursor: default; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; } .chips a { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .45rem .9rem; text-decoration: none; }
 label.check { display: flex; gap: .6rem; align-items: center; min-height: 44px; } label.check input { width: 1.25rem; height: 1.25rem; accent-color: var(--main); }
 @media (max-width: 30rem) { .tabs { gap: 0; } .tabs button { padding: .4rem .42rem; font-size: .98rem; } header { flex-wrap: nowrap; } nav { gap: 0; } nav a { font-size: .95rem; padding: .6rem .4rem; white-space: nowrap; } }
+.steps { display: flex; gap: .3rem; margin: 1rem 0 0; }
+.steps button { flex: 1; min-width: 0; min-height: 44px; padding: 0; font-weight: 500; color: var(--soft); }
+.steps .past { background: var(--tint); color: var(--main); border-color: transparent; }
+.steps [aria-current] { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 700; }
+.steptitle { font-size: 1.35rem; margin: 1.2rem 0 0; outline: none; }
+.stepnav { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; } .stepnav .next { flex: 1; border-color: var(--main); color: var(--main); }
+.pairlist { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .5rem; } .pairlist button { width: 100%; justify-content: flex-start; text-align: left; font-weight: 500; }
+[hidden] { display: none !important; }
