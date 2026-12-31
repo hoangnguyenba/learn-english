@@ -1,0 +1,68 @@
+{
+ "day": 18,
+ "title": "Saigon, the Mekong, and coffee",
+ "topic": "travel",
+ "talk": "Explain Vietnamese coffee culture.",
+ "names": [
+  "Ho",
+  "Chi",
+  "Minh",
+  "Saigon",
+  "Mekong"
+ ],
+ "audio": "audio/day-18-saigon-the-mekong-and-coffee.mp3",
+ "text": "Ho Chi Minh City, or Saigon, is the biggest city in the country. It never really sleeps. From there, you can take a day trip to the Mekong Delta and see life on the river. But wherever you go, you have to try the coffee. We drink it strong, with sweet condensed milk and a lot of ice. People here don't rush their coffee. They sit, they talk, and they watch the street. Honestly, that's the best way to understand Vietnam.",
+ "sentences": [
+  {
+   "text": "Ho Chi Minh City, or Saigon, is the biggest city in the country.",
+   "normal": [0, 4.55],
+   "skip": [0, 1, 2, 5],
+   "slow": [30.38, 37.61],
+   "words": [31.9, 32.38, 32.86, 33.3, 33.94, 34.22, 35.18, 35.34, 35.5, 36.14, 36.62, 36.78, 36.94]
+  },
+  {
+   "text": "It never really sleeps.",
+   "normal": [4.55, 6.54],
+   "slow": [37.61, 40.11],
+   "words": [38.02, 38.34, 38.82, 39.14]
+  },
+  {
+   "text": "From there, you can take a day trip to the Mekong Delta and see life on the river.",
+   "normal": [6.54, 11.45],
+   "skip": [10],
+   "slow": [40.11, 46.56],
+   "words": [40.42, 40.98, 41.46, 41.62, 41.78, 42.1, 42.26, 42.58, 42.9, 43.06, 43.22, 43.9, 44.7, 44.86, 45.18, 45.5, 45.66, 45.78]
+  },
+  {
+   "text": "But wherever you go, you have to try the coffee.",
+   "normal": [11.45, 14.6],
+   "slow": [46.56, 50.65],
+   "words": [46.82, 47.3, 47.94, 48.1, 48.58, 48.9, 49.06, 49.38, 49.7, 49.86]
+  },
+  {
+   "text": "We drink it strong, with sweet condensed milk and a lot of ice.",
+   "normal": [14.6, 19.18],
+   "skip": [12],
+   "slow": [50.65, 56.5],
+   "words": [51.02, 51.18, 51.82, 52.14, 52.78, 53.1, 53.74, 54.3, 54.9, 55.06, 55.22, 55.38, 55.7]
+  },
+  {
+   "text": "People here don't rush their coffee.",
+   "normal": [19.18, 21.83],
+   "slow": [56.5, 59.92],
+   "words": [56.98, 57.62, 57.94, 58.42, 58.86, 59.18]
+  },
+  {
+   "text": "They sit, they talk, and they watch the street.",
+   "normal": [21.83, 25.11],
+   "slow": [59.92, 64.15],
+   "words": [60.46, 60.78, 61.42, 61.74, 62.22, 62.54, 62.7, 63.02, 63.18]
+  },
+  {
+   "text": "Honestly, that's the best way to understand Vietnam.",
+   "normal": [25.11, 30.38],
+   "slow": [64.15, 70.57],
+   "words": [64.58, 65.86, 66.34, 66.5, 66.98, 67.3, 67.78, 68.26]
+  }
+ ]
+}

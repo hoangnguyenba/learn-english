@@ -1,0 +1,58 @@
+{
+ "day": 10,
+ "title": "A day on the islands",
+ "topic": "travel",
+ "talk": "Offer two plans: good weather and bad weather.",
+ "names": [
+  "Hon",
+  "Mun"
+ ],
+ "audio": "audio/day-10-a-day-on-the-islands.mp3",
+ "text": "If the weather's good, we could take a boat out to the islands tomorrow. Hon Mun is about ten kilometers from shore, and it's known for its coral. We could go snorkeling, have lunch on the boat, and be back by the afternoon. The sea can be a little rough in January, so let's check the forecast first. Do you get seasick? If the boats aren't running, no problem. We'll find something fun to do on land.",
+ "sentences": [
+  {
+   "text": "If the weather's good, we could take a boat out to the islands tomorrow.",
+   "normal": [0, 3.85],
+   "slow": [25.74, 32.16],
+   "words": [27.06, 27.38, 27.54, 28.26, 28.74, 28.9, 29.22, 29.38, 29.54, 29.86, 30.18, 30.34, 30.5, 31.14]
+  },
+  {
+   "text": "Hon Mun is about ten kilometers from shore, and it's known for its coral.",
+   "normal": [3.85, 8.85],
+   "skip": [0, 1],
+   "slow": [32.16, 38.77],
+   "words": [32.58, 33.14, 33.78, 33.94, 34.26, 34.74, 35.54, 35.86, 36.66, 36.82, 37.3, 37.62, 37.78, 37.94]
+  },
+  {
+   "text": "We could go snorkeling, have lunch on the boat, and be back by the afternoon.",
+   "normal": [8.85, 13.53],
+   "slow": [38.77, 44.96],
+   "words": [39.1, 39.42, 39.74, 40.02, 41.18, 41.34, 41.82, 41.98, 42.14, 42.62, 42.94, 43.26, 43.42, 43.74, 43.9]
+  },
+  {
+   "text": "The sea can be a little rough in January, so let's check the forecast first.",
+   "normal": [13.53, 18.43],
+   "slow": [44.96, 51.25],
+   "words": [45.38, 45.7, 46.02, 46.34, 46.5, 46.66, 46.82, 47.3, 47.62, 48.58, 48.9, 49.38, 49.7, 49.86, 50.42]
+  },
+  {
+   "text": "Do you get seasick?",
+   "normal": [18.43, 19.88],
+   "skip": [3],
+   "slow": [51.25, 53.14],
+   "words": [51.5, 51.82, 51.98, 52.3]
+  },
+  {
+   "text": "If the boats aren't running, no problem.",
+   "normal": [19.88, 22.39],
+   "slow": [53.14, 56.45],
+   "words": [53.42, 53.74, 53.9, 54.38, 54.9, 55.5, 55.98]
+  },
+  {
+   "text": "We'll find something fun to do on land.",
+   "normal": [22.39, 25.74],
+   "slow": [56.45, 60.47],
+   "words": [56.74, 57.1, 57.42, 57.9, 58.22, 58.38, 58.54, 58.82]
+  }
+ ]
+}

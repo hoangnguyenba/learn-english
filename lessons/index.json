@@ -1,0 +1,149 @@
+[
+ {
+  "day": 1,
+  "title": "Meeting at the airport",
+  "topic": "travel",
+  "file": "lessons/day-01.json"
+ },
+ {
+  "day": 2,
+  "title": "My city, Nha Trang",
+  "topic": "travel",
+  "file": "lessons/day-02.json"
+ },
+ {
+  "day": 3,
+  "title": "What I do for work",
+  "topic": "work",
+  "file": "lessons/day-03.json"
+ },
+ {
+  "day": 4,
+  "title": "Po Nagar Cham Towers",
+  "topic": "travel",
+  "file": "lessons/day-04.json"
+ },
+ {
+  "day": 5,
+  "title": "Explaining the backend to a friend",
+  "topic": "work",
+  "file": "lessons/day-05.json"
+ },
+ {
+  "day": 6,
+  "title": "Ordering local food",
+  "topic": "travel",
+  "file": "lessons/day-06.json"
+ },
+ {
+  "day": 7,
+  "title": "Review days 1–6",
+  "topic": "review",
+  "file": "lessons/day-07.json",
+  "review": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "day": 8,
+  "title": "Long Son Pagoda and the Stone Church",
+  "topic": "travel",
+  "file": "lessons/day-08.json"
+ },
+ {
+  "day": 9,
+  "title": "Describing a project at work",
+  "topic": "work",
+  "file": "lessons/day-09.json"
+ },
+ {
+  "day": 10,
+  "title": "A day on the islands",
+  "topic": "travel",
+  "file": "lessons/day-10.json"
+ },
+ {
+  "day": 11,
+  "title": "Telling a story about a bug",
+  "topic": "work",
+  "file": "lessons/day-11.json"
+ },
+ {
+  "day": 12,
+  "title": "Mud baths and Hon Chong",
+  "topic": "travel",
+  "file": "lessons/day-12.json"
+ },
+ {
+  "day": 13,
+  "title": "Giving a technical opinion",
+  "topic": "work",
+  "file": "lessons/day-13.json"
+ },
+ {
+  "day": 14,
+  "title": "Review days 8–13",
+  "topic": "review",
+  "file": "lessons/day-14.json",
+  "review": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ {
+  "day": 15,
+  "title": "Hanoi and Ha Long Bay",
+  "topic": "travel",
+  "file": "lessons/day-15.json"
+ },
+ {
+  "day": 16,
+  "title": "A daily stand-up meeting",
+  "topic": "work",
+  "file": "lessons/day-16.json"
+ },
+ {
+  "day": 17,
+  "title": "Hue, Da Nang, and Hoi An",
+  "topic": "travel",
+  "file": "lessons/day-17.json"
+ },
+ {
+  "day": 18,
+  "title": "Saigon, the Mekong, and coffee",
+  "topic": "travel",
+  "file": "lessons/day-18.json"
+ },
+ {
+  "day": 19,
+  "title": "Keeping a conversation going",
+  "topic": "travel",
+  "file": "lessons/day-19.json"
+ },
+ {
+  "day": 20,
+  "title": "Full rehearsal",
+  "topic": "review",
+  "file": "lessons/day-20.json",
+  "review": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   10,
+   16,
+   19
+  ]
+ }
+]

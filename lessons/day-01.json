@@ -1,0 +1,59 @@
+{
+ "day": 1,
+ "title": "Meeting at the airport",
+ "topic": "travel",
+ "talk": "What will you say in the first five minutes?",
+ "names": [],
+ "audio": "audio/day-01-meeting-at-the-airport.mp3",
+ "text": "Hey, you made it! Welcome to Vietnam! How was your flight? You must be exhausted. Here, let me take that bag. The city is about forty-five minutes from here, and the road follows the coast, so you'll see the ocean on the way. Are you hungry? We can drop your things at the hotel first, or we can go straight to dinner. It's totally up to you. I'm so happy you're finally here.",
+ "sentences": [
+  {
+   "text": "Hey, you made it! Welcome to Vietnam!",
+   "normal": [0, 2.62],
+   "slow": [24.96, 29.81],
+   "words": [26.42, 27.02, 27.18, 27.5, 27.98, 28.62, 28.78]
+  },
+  {
+   "text": "How was your flight?",
+   "normal": [2.62, 3.99],
+   "slow": [29.81, 31.47],
+   "words": [30.22, 30.54, 30.7, 31.02]
+  },
+  {
+   "text": "You must be exhausted.",
+   "normal": [3.99, 5.5],
+   "slow": [31.47, 33.39],
+   "words": [31.66, 31.98, 32.3, 32.46]
+  },
+  {
+   "text": "Here, let me take that bag.",
+   "normal": [5.5, 7.59],
+   "slow": [33.39, 35.98],
+   "words": [33.74, 34.38, 34.54, 34.86, 35.18, 35.34]
+  },
+  {
+   "text": "The city is about forty-five minutes from here, and the road follows the coast, so you'll see the ocean on the way. Are you hungry?",
+   "normal": [7.59, 15.67],
+   "slow": [35.98, 46.45],
+   "words": [36.3, 36.62, 37.1, 37.42, 37.74, 38.7, 39.18, 39.34, 39.82, 39.98, 40.14, 40.62, 41.26, 41.42, 42.06, 42.38, 42.74, 42.86, 43.02, 43.5, 43.66, 43.78, 45.22, 45.54, 45.7]
+  },
+  {
+   "text": "We can drop your things at the hotel first, or we can go straight to dinner.",
+   "normal": [15.67, 20.04],
+   "slow": [46.45, 52.02],
+   "words": [46.82, 46.98, 47.3, 47.78, 47.94, 48.26, 48.42, 48.58, 49.38, 49.86, 50.18, 50.34, 50.5, 50.82, 51.14, 51.22]
+  },
+  {
+   "text": "It's totally up to you.",
+   "normal": [20.04, 21.75],
+   "slow": [52.02, 54.21],
+   "words": [52.38, 52.86, 53.5, 53.82, 53.98]
+  },
+  {
+   "text": "I'm so happy you're finally here.",
+   "normal": [21.75, 24.96],
+   "slow": [54.21, 58.11],
+   "words": [54.46, 54.94, 55.26, 55.58, 56.06, 56.5]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "day": 8,
+ "title": "Long Son Pagoda and the Stone Church",
+ "topic": "travel",
+ "talk": "Plan one morning in the city.",
+ "names": [
+  "Long",
+  "Son"
+ ],
+ "audio": "audio/day-08-long-son-pagoda-and-the-stone-church.mp3",
+ "text": "This is Long Son Pagoda. It's free to visit. We're going to climb about a hundred and fifty steps, but don't worry, we can take our time. At the top, there's a big white Buddha, and you get a great view of the city. After this, we can walk over to the stone church. It was built in the French colonial period, and it's still an active church today. So in one morning, you can see two very different sides of the city.",
+ "sentences": [
+  {
+   "text": "This is Long Son Pagoda.",
+   "normal": [0, 1.86],
+   "skip": [2, 3],
+   "slow": [26.43, 30.29],
+   "words": [27.9, 28.22, 28.54, 28.98, 29.42]
+  },
+  {
+   "text": "It's free to visit.",
+   "normal": [1.86, 3.26],
+   "slow": [30.29, 32.1],
+   "words": [30.5, 30.94, 31.26, 31.42]
+  },
+  {
+   "text": "We're going to climb about a hundred and fifty steps, but don't worry, we can take our time.",
+   "normal": [3.26, 8.18],
+   "slow": [32.1, 38.6],
+   "words": [32.42, 32.7, 32.86, 33.02, 33.5, 33.82, 33.82, 33.82, 33.82, 35.1, 35.74, 35.9, 36.38, 36.86, 37.18, 37.5, 37.82, 38.14]
+  },
+  {
+   "text": "At the top, there's a big white Buddha, and you get a great view of the city.",
+   "normal": [8.18, 12.79],
+   "slow": [38.6, 44.62],
+   "words": [38.98, 39.42, 39.58, 40.22, 40.62, 40.78, 41.1, 41.42, 42.18, 42.34, 42.5, 42.82, 42.98, 43.14, 43.46, 43.62, 43.78]
+  },
+  {
+   "text": "After this, we can walk over to the stone church.",
+   "normal": [12.79, 16.07],
+   "slow": [44.62, 49.07],
+   "words": [45.1, 45.86, 46.18, 46.5, 46.66, 47.14, 47.46, 47.62, 47.78, 48.26]
+  },
+  {
+   "text": "It was built in the French colonial period, and it's still an active church today.",
+   "normal": [16.07, 21.26],
+   "slow": [49.07, 55.85],
+   "words": [49.42, 49.74, 49.9, 50.38, 50.54, 50.7, 51.18, 51.98, 52.94, 53.1, 53.62, 53.9, 54.06, 54.54, 55.18]
+  },
+  {
+   "text": "So in one morning, you can see two very different sides of the city.",
+   "normal": [21.26, 26.43],
+   "slow": [55.85, 62.31],
+   "words": [56.22, 56.54, 56.86, 57.18, 57.82, 58.14, 58.3, 58.62, 59.1, 59.58, 59.9, 60.38, 60.54, 60.66]
+  }
+ ]
+}

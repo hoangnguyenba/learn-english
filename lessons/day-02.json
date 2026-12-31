@@ -1,0 +1,60 @@
+{
+ "day": 2,
+ "title": "My city, Nha Trang",
+ "topic": "travel",
+ "talk": "What do you love about your city?",
+ "names": [
+  "Nha",
+  "Trang",
+  "Tran",
+  "Phu"
+ ],
+ "audio": "audio/day-02-my-city-nha-trang.mp3",
+ "text": "So, this is my city. Nha Trang is a beach city on the south central coast of Vietnam. The main street, Tran Phu, runs right along the beach. Early in the morning, you'll see local people swimming, walking, and exercising together. What I like most is that you get both sides here. There's a busy city, and there's the ocean, just across the street. If you wake up early, I'll take you to see the sunrise.",
+ "sentences": [
+  {
+   "text": "So, this is my city.",
+   "normal": [0, 1.73],
+   "slow": [30.23, 33.78],
+   "words": [31.74, 32.22, 32.54, 32.7, 33.02]
+  },
+  {
+   "text": "Nha Trang is a beach city on the south central coast of Vietnam.",
+   "normal": [1.73, 6.58],
+   "skip": [0, 1],
+   "slow": [33.78, 40.14],
+   "words": [34.3, 34.9, 35.58, 35.74, 35.9, 36.38, 36.86, 37.02, 37.18, 37.18, 38.26, 38.74, 38.9]
+  },
+  {
+   "text": "The main street, Tran Phu, runs right along the beach.",
+   "normal": [6.58, 11.03],
+   "skip": [3, 4],
+   "slow": [40.14, 45.57],
+   "words": [40.58, 40.9, 41.38, 41.94, 42.42, 43.14, 43.78, 44.1, 44.58, 44.7]
+  },
+  {
+   "text": "Early in the morning, you'll see local people swimming, walking, and exercising together.",
+   "normal": [11.03, 17],
+   "slow": [45.57, 53.54],
+   "words": [46.02, 46.66, 46.82, 46.98, 47.62, 48.1, 48.26, 49.06, 49.38, 50.5, 51.3, 51.62, 52.74]
+  },
+  {
+   "text": "What I like most is that you get both sides here.",
+   "normal": [17, 20.58],
+   "slow": [53.54, 58.16],
+   "words": [53.86, 54.34, 54.66, 54.98, 55.46, 55.78, 56.1, 56.26, 56.58, 56.9, 57.5]
+  },
+  {
+   "text": "There's a busy city, and there's the ocean, just across the street.",
+   "normal": [20.58, 25.29],
+   "slow": [58.16, 64.27],
+   "words": [58.54, 59.14, 59.3, 59.94, 60.58, 60.9, 61.38, 61.54, 62.34, 62.82, 63.3, 63.42]
+  },
+  {
+   "text": "If you wake up early, I'll take you to see the sunrise.",
+   "normal": [25.29, 30.23],
+   "slow": [64.27, 70.11],
+   "words": [64.58, 64.9, 65.22, 65.54, 65.86, 66.5, 66.98, 67.14, 67.3, 67.46, 67.78, 67.9]
+  }
+ ]
+}

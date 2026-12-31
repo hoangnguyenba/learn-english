@@ -1,0 +1,48 @@
+{
+ "day": 3,
+ "title": "What I do for work",
+ "topic": "work",
+ "talk": "What did you do at work this week?",
+ "names": [],
+ "audio": "audio/day-03-what-i-do-for-work.mp3",
+ "text": "I'm a backend developer. Basically, I build the part of an app that you don't see. When you tap a button on your phone, my code gets the request, checks the data, and sends back an answer. I spend a lot of my day reading code, fixing bugs, and talking with my team. What I enjoy most is solving hard problems. What I enjoy least is getting a call in the middle of the night because something broke.",
+ "sentences": [
+  {
+   "text": "I'm a backend developer.",
+   "normal": [0, 1.77],
+   "skip": [0, 2],
+   "slow": [26.76, 30.35],
+   "words": [28.1, 28.5, 28.74, 29.46]
+  },
+  {
+   "text": "Basically, I build the part of an app that you don't see.",
+   "normal": [1.77, 5.25],
+   "slow": [30.35, 35.08],
+   "words": [30.9, 31.86, 32.18, 32.5, 32.66, 32.98, 33.14, 33.46, 33.78, 33.94, 34.26, 34.74]
+  },
+  {
+   "text": "When you tap a button on your phone, my code gets the request, checks the data, and sends back an answer.",
+   "normal": [5.25, 12.08],
+   "slow": [35.08, 44],
+   "words": [35.38, 35.54, 35.86, 36.18, 36.3, 36.78, 36.94, 37.1, 37.9, 38.06, 38.7, 39.02, 39.34, 40.3, 40.94, 41.26, 41.74, 42.06, 42.54, 42.86, 43.02]
+  },
+  {
+   "text": "I spend a lot of my day reading code, fixing bugs, and talking with my team.",
+   "normal": [12.08, 17.44],
+   "slow": [44, 51.14],
+   "words": [44.42, 44.74, 45.22, 45.38, 45.54, 45.86, 46.02, 46.34, 46.98, 47.78, 48.42, 49.06, 49.54, 49.86, 50.18, 50.34]
+  },
+  {
+   "text": "What I enjoy most is solving hard problems.",
+   "normal": [17.44, 20.73],
+   "slow": [51.14, 55.51],
+   "words": [51.46, 51.94, 52.1, 52.74, 53.22, 53.38, 54.18, 54.66]
+  },
+  {
+   "text": "What I enjoy least is getting a call in the middle of the night because something broke.",
+   "normal": [20.73, 26.76],
+   "slow": [55.51, 62.82],
+   "words": [55.78, 56.26, 56.42, 57.06, 57.5, 57.82, 58.14, 58.3, 58.78, 58.9, 59.02, 59.42, 59.54, 59.7, 60.34, 60.66, 60.98]
+  }
+ ]
+}

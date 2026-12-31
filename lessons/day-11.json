@@ -1,0 +1,71 @@
+{
+ "day": 11,
+ "title": "Telling a story about a bug",
+ "topic": "work",
+ "talk": "Tell the story of your worst bug.",
+ "names": [],
+ "audio": "audio/day-11-telling-a-story-about-a-bug.mp3",
+ "text": "So, last month, something funny happened at work. Well, it's funny now. Our website suddenly got really slow. At first, we thought it was the network. Then we checked the logs, and we found one database query that was taking thirty seconds. Somebody had forgotten to add an index. And that somebody was me. We added the index, and everything was fast again. The lesson is simple. Always test with real data, not just ten rows.",
+ "sentences": [
+  {
+   "text": "So, last month, something funny happened at work.",
+   "normal": [0, 3.05],
+   "slow": [31.68, 36.95],
+   "words": [33.18, 33.66, 33.98, 34.62, 35.1, 35.58, 36.06, 36.22]
+  },
+  {
+   "text": "Well, it's funny now.",
+   "normal": [3.05, 4.94],
+   "slow": [36.95, 39.28],
+   "words": [37.46, 37.78, 38.26, 38.9]
+  },
+  {
+   "text": "Our website suddenly got really slow.",
+   "normal": [4.94, 7.77],
+   "slow": [39.28, 43.04],
+   "words": [39.58, 40.02, 40.82, 41.62, 41.94, 42.58]
+  },
+  {
+   "text": "At first, we thought it was the network.",
+   "normal": [7.77, 10.21],
+   "slow": [43.04, 46.14],
+   "words": [43.38, 43.86, 44.34, 44.5, 44.82, 44.98, 45.14, 45.3]
+  },
+  {
+   "text": "Then we checked the logs, and we found one database query that was taking thirty seconds.",
+   "normal": [10.21, 15.98],
+   "slow": [46.14, 53.59],
+   "words": [46.42, 46.9, 47.06, 47.54, 47.7, 48.18, 48.5, 48.66, 49.3, 49.62, 50.42, 51.22, 51.54, 51.7, 52.18, 52.82]
+  },
+  {
+   "text": "Somebody had forgotten to add an index.",
+   "normal": [15.98, 18.68],
+   "slow": [53.59, 57.21],
+   "words": [54.02, 54.82, 54.98, 55.74, 55.9, 56.22, 56.54]
+  },
+  {
+   "text": "And that somebody was me.",
+   "normal": [18.68, 20.6],
+   "slow": [57.21, 59.61],
+   "words": [57.5, 57.82, 58.14, 58.94, 59.26]
+  },
+  {
+   "text": "We added the index, and everything was fast again.",
+   "normal": [20.6, 24.29],
+   "slow": [59.61, 64.19],
+   "words": [60.06, 60.38, 60.86, 61.18, 61.82, 62.3, 62.78, 62.94, 63.42]
+  },
+  {
+   "text": "The lesson is simple.",
+   "normal": [24.29, 26.19],
+   "slow": [64.19, 66.63],
+   "words": [64.7, 65.02, 65.66, 65.82]
+  },
+  {
+   "text": "Always test with real data, not just ten rows.",
+   "normal": [26.19, 31.68],
+   "slow": [66.63, 73.24],
+   "words": [67.1, 67.9, 68.54, 69.02, 69.5, 70.14, 70.62, 70.78, 71.26]
+  }
+ ]
+}

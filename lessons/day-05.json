@@ -1,0 +1,73 @@
+{
+ "day": 5,
+ "title": "Explaining the backend to a friend",
+ "topic": "work",
+ "talk": "Explain your own system without technical words.",
+ "names": [],
+ "audio": "audio/day-05-explaining-the-backend-to-a-friend.mp3",
+ "text": "Think of an app as a restaurant. The dining room is the frontend. It's what the customer sees. The kitchen is the backend. That's where I work. The waiter is the API. He takes your order to the kitchen and brings back your food. The fridge is the database, where we keep everything. When too many customers come at once, the kitchen gets slow. So a big part of my job is making sure the kitchen never stops.",
+ "sentences": [
+  {
+   "text": "Think of an app as a restaurant.",
+   "normal": [0, 1.98],
+   "slow": [27.71, 31.7],
+   "words": [29.3, 29.62, 29.78, 30.1, 30.42, 30.74, 30.9]
+  },
+  {
+   "text": "The dining room is the frontend.",
+   "normal": [1.98, 4.1],
+   "slow": [31.7, 34.56],
+   "words": [32.02, 32.18, 32.82, 33.3, 33.62, 33.78]
+  },
+  {
+   "text": "It's what the customer sees.",
+   "normal": [4.1, 6.11],
+   "slow": [34.56, 37.11],
+   "words": [34.74, 35.22, 35.38, 35.54, 36.34]
+  },
+  {
+   "text": "The kitchen is the backend.",
+   "normal": [6.11, 8.25],
+   "skip": [4],
+   "slow": [37.11, 39.64],
+   "words": [37.46, 37.62, 38.42, 38.74, 38.9]
+  },
+  {
+   "text": "That's where I work.",
+   "normal": [8.25, 9.59],
+   "slow": [39.64, 41.41],
+   "words": [39.86, 40.42, 40.58, 40.74]
+  },
+  {
+   "text": "The waiter is the API.",
+   "normal": [9.59, 11.78],
+   "slow": [41.41, 44.25],
+   "words": [41.78, 42.1, 42.74, 43.06, 43.22]
+  },
+  {
+   "text": "He takes your order to the kitchen and brings back your food.",
+   "normal": [11.78, 15.16],
+   "slow": [44.25, 48.56],
+   "words": [44.5, 44.82, 45.14, 45.3, 45.78, 45.94, 46.1, 46.74, 46.9, 47.38, 47.7, 47.86]
+  },
+  {
+   "text": "The fridge is the database, where we keep everything.",
+   "normal": [15.16, 18.61],
+   "slow": [48.56, 53.07],
+   "words": [48.94, 49.26, 49.9, 50.06, 50.78, 51.42, 51.58, 51.9, 52.22],
+   "skip": [4]
+  },
+  {
+   "text": "When too many customers come at once, the kitchen gets slow.",
+   "normal": [18.61, 22.49],
+   "slow": [53.07, 58.18],
+   "words": [53.42, 53.74, 54.06, 54.38, 55.18, 55.34, 55.66, 56.14, 56.3, 56.94, 57.42]
+  },
+  {
+   "text": "So a big part of my job is making sure the kitchen never stops.",
+   "normal": [22.49, 27.71],
+   "slow": [58.18, 64.81],
+   "words": [58.5, 58.98, 59.3, 59.62, 59.78, 60.1, 60.26, 60.74, 61.06, 61.54, 61.7, 61.86, 62.66, 62.82]
+  }
+ ]
+}

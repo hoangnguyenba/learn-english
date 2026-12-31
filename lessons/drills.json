@@ -1,0 +1,85 @@
+[
+ {
+  "id": "th",
+  "title": "“th” as in think",
+  "tip": "Put the tip of your tongue between your teeth and blow. Don't say “t” or “s”.",
+  "pairs": [
+   ["think", "sink"],
+   ["three", "tree"],
+   ["thank", "tank"],
+   ["thin", "tin"],
+   ["thick", "sick"],
+   ["mouth", "mouse"],
+   ["path", "pass"]
+  ]
+ },
+ {
+  "id": "final",
+  "title": "The last consonant",
+  "tip": "Vietnamese often stops before the last sound. In English that sound carries the meaning, so finish it.",
+  "pairs": [
+   ["light", "lie"],
+   ["road", "row"],
+   ["place", "play"],
+   ["like", "lie"],
+   ["house", "how"],
+   ["bike", "buy"]
+  ]
+ },
+ {
+  "id": "short-i",
+  "title": "Short “i” or long “ee”",
+  "tip": "Short “i” is quick and relaxed. Long “ee” is longer, with a smile.",
+  "pairs": [
+   ["ship", "sheep"],
+   ["live", "leave"],
+   ["fill", "feel"],
+   ["hit", "heat"]
+  ]
+ },
+ {
+  "id": "sh",
+  "title": "“sh” or “s”",
+  "tip": "Round your lips for “sh” and pull your tongue back a little.",
+  "pairs": [
+   ["shore", "sore"],
+   ["shelf", "self"],
+   ["shine", "sign"],
+   ["shoe", "sue"]
+  ]
+ },
+ {
+  "id": "voiced",
+  "title": "Soft or hard ending",
+  "tip": "Before “g”, “d” and “b” the vowel is longer. Before “k”, “t” and “p” it is short.",
+  "pairs": [
+   ["bag", "back"],
+   ["ride", "write"],
+   ["cab", "cap"],
+   ["need", "neat"]
+  ]
+ },
+ {
+  "id": "s-ed",
+  "title": "“-s” and “-ed” endings",
+  "tip": "Say the ending clearly. It tells people “more than one” or “in the past”.",
+  "pairs": [
+   ["works", "work"],
+   ["logs", "log"],
+   ["worked", "work"],
+   ["tests", "test"]
+  ]
+ },
+ {
+  "id": "start",
+  "title": "First sounds",
+  "tip": "“p” has a small puff of air, “b” does not. For “r”, your tongue touches nothing.",
+  "pairs": [
+   ["pay", "bay"],
+   ["pack", "back"],
+   ["right", "light"],
+   ["road", "load"],
+   ["joke", "choke"]
+  ]
+ }
+]

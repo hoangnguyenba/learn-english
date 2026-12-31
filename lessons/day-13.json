@@ -1,0 +1,60 @@
+{
+ "day": 13,
+ "title": "Giving a technical opinion",
+ "topic": "work",
+ "talk": "Compare two tools you use.",
+ "names": [],
+ "audio": "audio/day-13-giving-a-technical-opinion.mp3",
+ "text": "I see your point, but I'd do it a little differently. We could add a cache, and that would make it faster. The downside is that users might see old data for a few minutes. If that's okay for the business, then let's do it. If not, I'd rather fix the slow query first. It really depends on what we need. My suggestion is to start simple, measure it, and only add more when we have to. What do you think?",
+ "sentences": [
+  {
+   "text": "I see your point, but I'd do it a little differently.",
+   "normal": [0, 3.11],
+   "skip": [5],
+   "slow": [29.37, 34.74],
+   "words": [30.94, 31.26, 31.58, 31.9, 32.38, 32.54, 32.86, 33.18, 33.34, 33.5, 33.82]
+  },
+  {
+   "text": "We could add a cache, and that would make it faster.",
+   "normal": [3.11, 6.56],
+   "slow": [34.74, 38.95],
+   "words": [35.14, 35.46, 35.78, 35.94, 36.26, 36.9, 37.06, 37.38, 37.54, 37.86, 38.02]
+  },
+  {
+   "text": "The downside is that users might see old data for a few minutes.",
+   "normal": [6.56, 11.25],
+   "slow": [38.95, 45.17],
+   "words": [39.3, 39.78, 40.74, 41.06, 41.38, 42.18, 42.5, 42.82, 43.3, 43.62, 43.94, 44.1, 44.42]
+  },
+  {
+   "text": "If that's okay for the business, then let's do it.",
+   "normal": [11.25, 14.4],
+   "slow": [45.17, 49.35],
+   "words": [45.54, 46.02, 46.5, 46.82, 46.98, 47.3, 47.94, 48.26, 48.74, 49.06]
+  },
+  {
+   "text": "If not, I'd rather fix the slow query first.",
+   "normal": [14.4, 18.22],
+   "slow": [49.35, 54.04],
+   "words": [49.7, 50.18, 50.5, 50.98, 51.46, 51.94, 52.1, 52.58, 53.22]
+  },
+  {
+   "text": "It really depends on what we need.",
+   "normal": [18.22, 20.93],
+   "slow": [54.04, 57.47],
+   "words": [54.58, 54.9, 55.38, 56.02, 56.34, 56.5, 56.66]
+  },
+  {
+   "text": "My suggestion is to start simple, measure it, and only add more when we have to.",
+   "normal": [20.93, 26.85],
+   "slow": [57.47, 65.22],
+   "words": [58.14, 58.46, 59.42, 59.74, 60.06, 60.38, 61.18, 61.82, 62.3, 62.62, 63.26, 63.58, 64.06, 64.22, 64.54, 64.86]
+  },
+  {
+   "text": "What do you think?",
+   "normal": [26.85, 29.37],
+   "slow": [65.22, 67.97],
+   "words": [65.5, 65.82, 65.98, 66.14]
+  }
+ ]
+}

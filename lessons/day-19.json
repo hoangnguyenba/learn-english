@@ -1,0 +1,72 @@
+{
+ "day": 19,
+ "title": "Keeping a conversation going",
+ "topic": "travel",
+ "talk": "Ask ten questions you want to ask your friend.",
+ "names": [],
+ "audio": "audio/day-19-keeping-a-conversation-going.mp3",
+ "text": "That's interesting. What made you decide to do that? Oh, really? I didn't know that. Sorry, could you say that again, a bit more slowly? I know the word in Vietnamese, but I can't remember it in English. Let me explain it another way. By the way, how is work going? Is AI changing the way you do your job? It's changing mine. I write less code by hand now, but I spend more time checking it. Anyway, enough about work. Where do you want to go tomorrow?",
+ "sentences": [
+  {
+   "text": "That's interesting. What made you decide to do that? Oh, really?",
+   "normal": [0, 3.81],
+   "slow": [28.23, 34.35],
+   "words": [29.66, 30.3, 31.26, 31.58, 31.9, 32.06, 32.54, 32.7, 32.86, 33.5, 33.82]
+  },
+  {
+   "text": "I didn't know that.",
+   "normal": [3.81, 4.9],
+   "slow": [34.35, 35.69],
+   "words": [34.46, 34.62, 35.1, 35.42]
+  },
+  {
+   "text": "Sorry, could you say that again, a bit more slowly?",
+   "normal": [4.9, 7.89],
+   "slow": [35.69, 39.42],
+   "words": [36.06, 36.7, 37.02, 37.18, 37.34, 37.66, 38.14, 38.3, 38.62, 38.78]
+  },
+  {
+   "text": "I know the word in Vietnamese, but I can't remember it in English.",
+   "normal": [7.89, 11.64],
+   "slow": [39.42, 44.21],
+   "words": [39.58, 39.9, 40.06, 40.22, 40.54, 40.78, 41.82, 42.14, 42.3, 42.78, 42.94, 43.26, 43.34]
+  },
+  {
+   "text": "Let me explain it another way.",
+   "normal": [11.64, 13.65],
+   "slow": [44.21, 46.69],
+   "words": [44.46, 44.78, 45.1, 45.58, 45.74, 46.06]
+  },
+  {
+   "text": "By the way, how is work going?",
+   "normal": [13.65, 15.6],
+   "slow": [46.69, 49.29],
+   "words": [47.02, 47.26, 47.58, 47.9, 48.22, 48.54, 48.86]
+  },
+  {
+   "text": "Is AI changing the way you do your job? It's changing mine.",
+   "normal": [15.6, 19.38],
+   "skip": [1],
+   "slow": [49.29, 54.19],
+   "words": [49.5, 49.98, 50.3, 50.78, 50.94, 51.26, 51.42, 51.74, 51.9, 52.54, 53.02, 53.66]
+  },
+  {
+   "text": "I write less code by hand now, but I spend more time checking it.",
+   "normal": [19.38, 23.24],
+   "slow": [54.19, 59.38],
+   "words": [54.46, 54.78, 55.26, 55.58, 56.06, 56.22, 56.54, 57.02, 57.18, 57.34, 57.82, 58.14, 58.46, 59.1]
+  },
+  {
+   "text": "Anyway, enough about work.",
+   "normal": [23.24, 25.29],
+   "slow": [59.38, 62.02],
+   "words": [59.74, 60.54, 61.02, 61.18]
+  },
+  {
+   "text": "Where do you want to go tomorrow?",
+   "normal": [25.29, 28.23],
+   "slow": [62.02, 65.24],
+   "words": [62.34, 62.54, 62.7, 62.86, 63.02, 63.18, 63.34]
+  }
+ ]
+}

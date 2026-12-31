@@ -1,0 +1,53 @@
+{
+ "day": 9,
+ "title": "Describing a project at work",
+ "topic": "work",
+ "talk": "Describe a project you are proud of.",
+ "names": [],
+ "audio": "audio/day-09-describing-a-project-at-work.mp3",
+ "text": "Let me tell you about a typical project. We had one big application, and it was getting hard to change. So we took out the payment part and turned it into a separate service. The two services talk to each other through a message queue. The good thing is that if one service goes down, the other one keeps working. The hard part was moving the data without stopping the system. It took longer than we expected, but it was worth it.",
+ "sentences": [
+  {
+   "text": "Let me tell you about a typical project.",
+   "normal": [0, 2.69],
+   "slow": [29.55, 34.55],
+   "words": [31.18, 31.5, 31.82, 31.98, 32.3, 32.62, 32.94, 33.58]
+  },
+  {
+   "text": "We had one big application, and it was getting hard to change.",
+   "normal": [2.69, 6.89],
+   "slow": [34.55, 40.22],
+   "words": [35.06, 35.38, 35.7, 36.18, 36.5, 37.46, 37.78, 37.94, 38.26, 38.74, 39.06, 39.38]
+  },
+  {
+   "text": "So we took out the payment part and turned it into a separate service.",
+   "normal": [6.89, 11.12],
+   "slow": [40.22, 45.89],
+   "words": [40.54, 40.86, 41.02, 41.5, 41.66, 41.82, 42.46, 42.94, 43.1, 43.58, 43.9, 44.06, 44.22, 44.86]
+  },
+  {
+   "text": "The two services talk to each other through a message queue.",
+   "normal": [11.12, 15.15],
+   "slow": [45.89, 51.08],
+   "words": [46.34, 46.66, 46.98, 47.94, 48.42, 48.58, 48.9, 49.22, 49.54, 49.7, 50.26]
+  },
+  {
+   "text": "The good thing is that if one service goes down, the other one keeps working.",
+   "normal": [15.15, 20.59],
+   "slow": [51.08, 58.06],
+   "words": [51.54, 51.86, 52.34, 52.66, 52.82, 53.3, 53.62, 53.94, 54.74, 55.22, 55.86, 56.18, 56.5, 56.82, 57.14]
+  },
+  {
+   "text": "The hard part was moving the data without stopping the system.",
+   "normal": [20.59, 24.99],
+   "slow": [58.06, 63.77],
+   "words": [58.5, 58.98, 59.46, 60.1, 60.42, 60.9, 61.22, 61.54, 62.18, 62.82, 62.98]
+  },
+  {
+   "text": "It took longer than we expected, but it was worth it.",
+   "normal": [24.99, 29.55],
+   "slow": [63.77, 69.54],
+   "words": [64.1, 64.58, 65.06, 65.54, 65.86, 66.18, 66.98, 67.3, 67.46, 67.78, 68.26]
+  }
+ ]
+}
