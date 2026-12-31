@@ -30,6 +30,13 @@ export const progress = {
     this.practised();
   },
   shadow(n, score) { data.days[n] = { ...this.day(n), shadow: Math.max(this.day(n).shadow ?? 0, score) }; this.practised(); },
+  // the guided session: where you are, and how often you shadowed this script today
+  step: n => { const s = data.days[n]?.step; return s?.on === localDate() ? s.at : 0; },
+  setStep(n, at) { data.days[n] = { ...this.day(n), step: { at, on: localDate() } }; save(); },
+  reps: n => { const r = data.days[n]?.reps; return r?.on === localDate() ? r.n : 0; },
+  addRep(n) { data.days[n] = { ...this.day(n), reps: { n: this.reps(n) + 1, on: localDate() } }; this.practised(); },
+  focus: () => data.focus,
+  setFocus(text) { data.focus = text; save(); },
   drill(word, ok) { const d = data.drills[word] ?? [0, 0]; data.drills[word] = [d[0] + (ok ? 1 : 0), d[1] + 1]; this.practised(); },
   drillOf: word => data.drills[word],
   hardWords: () => Object.entries(data.words).sort((a, b) => b[1].n - a[1].n).slice(0, 12).map(([word, v]) => ({ word, ...v })),

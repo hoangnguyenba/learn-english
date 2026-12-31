@@ -1,6 +1,6 @@
 # Shadowing
 
-Daily English shadowing practice in the browser, on a phone or a PC. You hear a sentence, say it, and see which words were understood.
+Daily English shadowing practice in the browser, on a phone or a PC. Each day is a guided session of seven steps: understand the script, shadow it without reading, fix the hardest sentences, record yourself, compare, and talk in your own words. The app shows which words were understood.
 
 - **Lessons** are files in `lessons/`, with their MP3s in `audio/`.
 - **The speaking check** runs on your device with [tinyasr](https://github.com/dkaraush/tinyasr). Your voice is never uploaded. The first check downloads 34 MB.

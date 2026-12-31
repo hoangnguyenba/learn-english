@@ -105,6 +105,23 @@ export function compare(script, heard, skip = []) {
   return { words, extra, right, total: judged.length, score: judged.length ? Math.round(100 * right / judged.length) : 0 };
 }
 
+// Where each sentence is in a recording of the whole script: [from, to] in seconds, or null if none of it was heard.
+// sizes: number of words in each sentence. words: from compare().
+export function sentenceTimes(sizes, words, seconds) {
+  let n = 0;
+  const starts = sizes.map(size => {
+    const part = words.slice(n, n += size), k = part.findIndex(w => w.at != null);
+    return k < 0 ? null : Math.max(0, part[k].at - 0.15 - 0.3 * k); // words missed at the start still took time
+  });
+  return starts.map((from, i) => from == null ? null : [from, Math.max(from + 0.4, starts.slice(i + 1).find(s => s != null) ?? seconds)]);
+}
+
+// The sentences to practice first: the lowest scores, then the longest ones not tried yet, then the rest. In script order.
+export function hardest(sentences, best, count = 3) {
+  const rank = (s, i) => best[i] == null ? 90 - Math.min(s.words.length, 60) / 100 : best[i];
+  return sentences.map((s, i) => [rank(s, i), i]).sort((a, b) => a[0] - b[0]).slice(0, count).map(x => x[1]).sort((a, b) => a - b);
+}
+
 // A guess, from spelling, at which sound went wrong. Only says something for patterns it knows.
 export function hint(expected, heard) {
   const e = tokens(expected).join("").replace(/'/g, ""), h = heard.join("").replace(/'/g, "");

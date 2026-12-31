@@ -1,5 +1,5 @@
-import { play, playBlob, stopPlaying, record, listMics, chooseMic, SILENT } from "./audio.js";
-import { compare, hint, soundsSame } from "./score.js";
+import { play, playBlob, wav, stopPlaying, record, listMics, chooseMic, SILENT } from "./audio.js";
+import { compare, hint, soundsSame, sentenceTimes, hardest } from "./score.js";
 import { progress } from "./progress.js";
 
 const main = document.getElementById("main");
@@ -111,7 +111,16 @@ function resultView(lesson, parts, res, take) {
     res.extra.length > 0 && h("p", { class: "soft small" }, "Extra words heard: " + res.extra.join(" ")),
     res.words.some(w => w.status === "skip") && h("p", { class: "soft small" }, "Words in italics are not checked. The checker does not know them well enough."),
     h("p", { class: "soft small" }, "Tap a word to hear it slowly."),
-    h("div", { class: "row" }, h("button", { onclick: () => playBlob(take.blob).catch(() => {}) }, "Play my voice")));
+    parts.length > 1 ? sentencePairs(lesson, parts, res, take)
+      : h("div", { class: "row" }, h("button", { class: "primary", onclick: () => modelThenMe(lesson, parts[0].normal, take.blob) }, "Model, then me"), h("button", { onclick: () => playBlob(take.blob).catch(() => {}) }, "Play my voice")));
+}
+// One tap: the model voice, then yours. Pressing anything else in between stops both.
+const modelThenMe = async (lesson, range, blob) => { try { if (await play(lesson.audio, range)) await playBlob(blob); } catch { /* nothing to play */ } };
+function sentencePairs(lesson, parts, res, take) {
+  const times = sentenceTimes(parts.map(s => s.words.length), res.words, take.seconds);
+  return h("div", {}, h("div", { class: "row" }, h("button", { onclick: () => playBlob(take.blob).catch(() => {}) }, "Play my whole recording"), h("button", { onclick: stopPlaying }, "Stop")),
+    h("p", { class: "soft" }, "Tap a sentence to hear the model, then you."),
+    h("ul", { class: "pairlist" }, parts.map((s, i) => h("li", {}, h("button", { disabled: !times[i], onclick: () => modelThenMe(lesson, s.normal, wav(take.pcm.subarray(times[i][0] * 16000, times[i][1] * 16000), 16000)) }, s.text), !times[i] && h("span", { class: "soft small" }, "Not heard in your recording")))));
 }
 
 // ---- pages ----
@@ -120,9 +129,9 @@ async function homePage() {
   const next = days.find(d => !progress.day(d.day).done), streak = progress.streak(), hard = progress.hardWords();
   return [
     h("h1", {}, next ? `Day ${next.day}: ${next.title}` : "All days are done"),
-    next ? h("p", { class: "soft" }, next.review ? "Shadow the earlier scripts again, then give your talk." : "Listen, practice each sentence, shadow the whole script, then say it your own way.")
+    next ? h("p", { class: "soft" }, next.review ? "Shadow the earlier scripts again, then give your talk." : "A guided session of seven steps, about 30 minutes.")
       : h("p", { class: "soft" }, "Repeat any day, or add new lessons to the repository."),
-    h("div", { class: "row" }, next && h("a", { class: "button primary", href: "#/day/" + next.day }, "Practice now"), h("a", { class: "button", href: "#/sounds" }, "Train difficult sounds")),
+    h("div", { class: "row" }, next && h("a", { class: "button primary", href: "#/day/" + next.day }, progress.step(next.day) ? `Continue at step ${progress.step(next.day) + 1}` : "Practice now"), h("a", { class: "button", href: "#/sounds" }, "Train difficult sounds")),
     streak > 0 && h("p", {}, streak === 1 ? "1 day in a row. Come back tomorrow." : `${streak} days in a row.`),
     hard.length > 0 && [h("h2", {}, "Words to practice again"), h("div", { class: "chips" }, hard.map(w => h("a", { href: `#/day/${w.day}/${w.i}` }, w.word)))],
     h("h2", {}, "All days"),
@@ -141,6 +150,7 @@ async function dayPage(n, sentence) {
       h("ul", { class: "days" }, days.map(d => h("li", {}, h("a", { href: `#/day/${d.day}/shadow` }, h("span", { class: "n" }, String(d.day)), h("span", {}, d.title), h("span", { class: "soft small" }, progress.day(d.day).shadow != null ? `Best ${progress.day(d.day).shadow}%` : ""))))),
       h("h2", {}, "Your talk"), talkTab(lesson, 600), more.length > 0 && [h("h2", {}, "More to watch and read"), moreList(more)]];
   }
+  if (sentence === undefined) return [head, guided(lesson, more)];
   const tabs = { listen: ["Listen", listenTab], sentences: ["Sentences", l => sentencesTab(l, /^\d+$/.test(sentence) ? Number(sentence) : undefined)], shadow: ["Shadow", shadowTab], talk: ["Talk", l => talkTab(l, 180)], more: ["More", () => moreList(more)] };
   const panel = h("div", { role: "tabpanel" }), bar = h("div", { class: "tabs", role: "tablist" });
   const open = id => {
@@ -149,8 +159,8 @@ async function dayPage(n, sentence) {
     panel.replaceChildren(...[tabs[id][1](lesson)].flat(9).filter(Boolean));
   };
   for (const [id, [name]] of Object.entries(tabs)) { const b = h("button", { role: "tab", onclick: () => open(id) }, name); b.dataset.id = id; bar.append(b); }
-  open(sentence === undefined ? "listen" : tabs[sentence] ? sentence : "sentences");
-  return [head, bar, panel];
+  open(tabs[sentence] ? sentence : "sentences");
+  return [head, h("p", {}, h("a", { href: "#/day/" + lesson.day }, "Guided session")), bar, panel];
 }
 
 function scriptView(lesson, onpick) {
@@ -173,17 +183,18 @@ function listenTab(lesson) {
     box, h("div", { class: "card" }, view.el)];
 }
 
-function sentencesTab(lesson, first) {
+// picks: show only these sentences until the learner asks for all
+function sentencesTab(lesson, first, picks) {
   const best = () => progress.day(lesson.day).best ?? {}, last = lesson.sentences.length - 1;
   const from = lesson.sentences.findIndex((_, k) => best()[k] == null);
-  let i = Math.min(first ?? Math.max(from, 0), last);
+  let shown = picks ?? lesson.sentences.map((_, k) => k), i = Math.min(first ?? picks?.[0] ?? Math.max(from, 0), last);
   const wrap = h("div");
   const draw = () => {
     leave();
     const s = lesson.sentences[i], box = h("div");
     const go = k => { i = k; draw(); };
     const dots = h("div", { class: "dots" });
-    const drawDots = () => dots.replaceChildren(...lesson.sentences.map((_, k) => h("button", { class: best()[k] >= 90 ? "good" : "", "aria-current": k === i, "aria-label": `Sentence ${k + 1}${best()[k] != null ? `, best ${best()[k]}%` : ""}`, onclick: () => go(k) }, String(k + 1))));
+    const drawDots = () => dots.replaceChildren(...shown.map(k => h("button", { class: best()[k] >= 90 ? "good" : "", "aria-current": k === i, "aria-label": `Sentence ${k + 1}${best()[k] != null ? `, best ${best()[k]}%` : ""}`, onclick: () => go(k) }, String(k + 1))));
     drawDots();
     const rec = recorder({ label: "Record", box, onresult: (take, heard) => {
       const res = compare(s.text, heard, s.skip);
@@ -194,41 +205,112 @@ function sentencesTab(lesson, first) {
     const hear = take => { if (!active) play(lesson.audio, s[take]).catch(e => showError(box, e)); };
     wrap.replaceChildren(dots, h("div", { class: "card" }, h("p", { class: "sentence" }, s.text),
       h("div", { class: "row fill" }, takesOf(lesson).map(t => h("button", { onclick: () => hear(t) }, t === "slow" ? "Hear it slowly" : "Hear it")), rec.btn), rec.meter, box),
-    h("div", { class: "row" }, h("button", { disabled: i === 0, onclick: () => go(i - 1) }, "Previous"), h("button", { disabled: i === last, onclick: () => go(i + 1) }, "Next")),
+    h("div", { class: "row" }, h("button", { disabled: i === shown[0], onclick: () => go(shown[shown.indexOf(i) - 1]) }, "Previous sentence"), h("button", { disabled: i === shown.at(-1), onclick: () => go(shown[shown.indexOf(i) + 1]) }, "Next sentence"),
+      shown.length <= last && h("button", { onclick: () => { shown = lesson.sentences.map((_, k) => k); draw(); } }, "Show all sentences")),
     h("p", { class: "soft small" }, "Hear the sentence, then record yourself. Recording stops when you stop speaking. A green number means at least 90% of the words were understood."));
   };
   draw();
   return wrap;
 }
 
-function shadowTab(lesson) {
-  const box = h("div"), view = scriptView(lesson);
-  let speed = takesOf(lesson).at(-1);
+// Shadowing the whole script. rec: record and check it. script: "hidden" (blurred, with a button) or "shown".
+let shadowSpeed;
+function shadowTab(lesson, { rec: recording = true, script = "hidden", intro, onTake } = {}) {
+  const box = h("div"), view = scriptView(lesson), takes = takesOf(lesson), reps = h("p", { class: "soft small", role: "status" });
+  let speed = takes.includes(shadowSpeed) ? shadowSpeed : takes.at(-1), finished = false;
+  const hidden = script === "hidden" && view.el.classList.toggle("hidden");
+  const show = hidden && h("button", { onclick: () => { show.textContent = view.el.classList.toggle("hidden") ? "Show the script" : "Hide the script"; } }, "Show the script");
+  const drawReps = () => { const n = progress.reps(lesson.day); reps.textContent = n >= 5 ? `Shadowed ${n} times today. That is enough for this script, so move on.` : `Shadowed ${n} ${n === 1 ? "time" : "times"} today. About five is enough.`; };
+  const count = () => { progress.addRep(lesson.day); drawReps(); };
+  drawReps();
   const together = h("input", { type: "checkbox", checked: true });
   const speeds = h("div", { class: "row fill" });
-  const drawSpeeds = () => speeds.replaceChildren(...takesOf(lesson).map(t => h("button", { "aria-pressed": String(t === speed), class: t === speed ? "primary" : "", onclick: () => { if (!active) { speed = t; drawSpeeds(); } } }, NAMES[t])));
+  const drawSpeeds = () => speeds.replaceChildren(...takes.map(t => h("button", { "aria-pressed": String(t === speed), class: t === speed ? "primary" : "", onclick: () => { if (!active) { stopPlaying(); speed = shadowSpeed = t; drawSpeeds(); } } }, NAMES[t])));
   drawSpeeds();
-  const rec = recorder({ label: "Start shadowing", auto: false, maxSeconds: 120, box,
+  const voice = () => play(lesson.audio, whole(lesson, speed), t => view.mark(speed, t)).finally(() => view.mark(speed, null));
+  let start;
+  if (recording) start = recorder({ label: "Start shadowing", auto: false, maxSeconds: 120, box,
     onstart: stop => {
-      if (!together.checked) return;
-      play(lesson.audio, whole(lesson, speed), t => view.mark(speed, t)).then(() => { view.mark(speed, null); setTimeout(stop, 1200); }, e => showError(box, e));
+      finished = !together.checked;
+      if (together.checked) voice().then(end => { finished = end; setTimeout(stop, 1200); }, e => showError(box, e));
     },
     onresult: (take, heard) => {
       const skip = []; let n = 0;
       for (const s of lesson.sentences) { (s.skip ?? []).forEach(k => skip.push(n + k)); n += s.words.length; }
       const res = compare(lesson.sentences.map(s => s.text).join(" "), heard, skip);
       progress.shadow(lesson.day, res.score);
-      box.replaceChildren(resultView(lesson, lesson.sentences, res, take));
+      if (finished && heard.length) count();
+      if (onTake) { onTake(take, res); box.replaceChildren(h("div", { role: "status" }, h("p", { class: "score" }, `${res.right} of ${res.total} words understood`), h("p", {}, "Your recording is ready. Shadow once more, or go to the next step to compare."))); }
+      else box.replaceChildren(resultView(lesson, lesson.sentences, res, take));
     } });
-  return [h("p", {}, "Speak together with the voice, just behind it. Do it slowly first, then at normal speed. If you get lost, catch the next sentence."), speeds,
-    h("label", { class: "check" }, together, "Play the voice while I speak (use headphones)"),
-    h("div", { class: "row" }, rec.btn), rec.meter, box, h("div", { class: "card" }, view.el)];
+  else {
+    let on = false;
+    const btn = h("button", { class: "primary", onclick: async () => {
+      if (on) return stopPlaying();
+      on = true; btn.textContent = "Stop"; box.replaceChildren();
+      try { if (await voice()) count(); } catch (e) { showError(box, e); }
+      on = false; btn.textContent = "Shadow again";
+    } }, "Start the voice");
+    start = { btn };
+  }
+  return [h("p", {}, intro ?? "Speak together with the voice, just behind it, without reading. If you get lost, catch the next sentence."), speeds,
+    recording && h("label", { class: "check" }, together, "Play the voice while I speak (use headphones)"),
+    h("div", { class: "row" }, start.btn, show), start.meter, reps, box, h("div", { class: "card" }, view.el)];
 }
 
-function talkTab(lesson, maxSeconds) {
+// ---- the guided session ----
+const STEPS = [
+  { title: "Understand", minutes: 5, why: "Listen twice, then read the script and look up new words.",
+    view: l => listenTab(l) },
+  { title: "Shadow quietly", minutes: 2, why: "Once or twice in a low voice, without the script.",
+    view: l => shadowTab(l, { rec: false, intro: "Speak in a low voice, just behind the speaker. Do it once or twice without reading. It is fine to miss words." }) },
+  { title: "Shadow with the script", minutes: 1, why: "Once, only if you got lost in step 2.",
+    view: l => shadowTab(l, { rec: false, script: "shown", intro: "Did you get lost in step 2? Shadow once while you read. If you kept up, go to the next step." }) },
+  { title: "Fix the hardest sentences", minutes: 8, why: "Hear one, say it, check it, repeat.",
+    view: l => [h("p", {}, "Practice these sentences. Hear one, record it, and repeat until the number is green."), sentencesTab(l, undefined, hardest(l.sentences, progress.day(l.day).best ?? {}))] },
+  { title: "Shadow and record", minutes: 4, why: "Twice without the script. The last recording is kept for step 6.",
+    view: (l, s) => [progress.focus() && h("p", {}, "Your focus from last time: ", h("b", {}, progress.focus()), "."),
+      shadowTab(l, { onTake: (take, res) => { s.take = take; s.res = res; }, intro: "Shadow twice without reading, at a speed you can follow. Your last recording is used in step 6." })] },
+  { title: "Compare", minutes: 3, why: "Hear the model and then yourself, and choose one thing to improve.",
+    view: (l, s) => s.take ? [resultView(l, l.sentences, s.res, s.take), focusPicker()]
+      : [h("p", {}, "There is no recording yet. Record yourself in step 5 first."), h("button", { onclick: () => s.go(4) }, "Go to step 5")] },
+  { title: "Talk", minutes: 7, why: "Say the same ideas in your own words.",
+    view: (l, s) => talkTab(l, 180, () => s.finish()) },
+];
+function focusPicker() {
+  const row = h("div", { class: "row" }), draw = () => row.replaceChildren(...["Word endings", "Rhythm and stress", "Keeping up", "One difficult sound"].map(t =>
+    h("button", { "aria-pressed": String(progress.focus() === t), class: progress.focus() === t ? "primary" : "", onclick: () => { progress.setFocus(t); draw(); } }, t)));
+  draw();
+  return h("div", {}, h("h2", {}, "What will you improve next time?"), row);
+}
+function guided(lesson, more) {
+  const el = h("div"), own = () => h("p", {}, h("a", { href: `#/day/${lesson.day}/listen` }, "Choose a step yourself"));
+  const s = { take: null, res: null, go(k, focus = true) {
+    leave();
+    progress.setStep(lesson.day, k);
+    const step = STEPS[k], title = h("h2", { class: "steptitle", tabindex: "-1" }, `${k + 1}. ${step.title}`);
+    el.replaceChildren(h("div", { class: "steps", role: "group", "aria-label": "Steps" }, STEPS.map((x, n) => h("button", { class: n < k ? "past" : "", "aria-current": n === k && "step", "aria-label": `Step ${n + 1}: ${x.title}`, onclick: () => s.go(n) }, String(n + 1)))),
+      title, h("p", { class: "soft small" }, `Step ${k + 1} of ${STEPS.length}, about ${step.minutes} min`),
+      ...[step.view(lesson, s)].flat(9).filter(Boolean),
+      h("div", { class: "row stepnav" }, k > 0 && h("button", { onclick: () => s.go(k - 1) }, "Back"), k < STEPS.length - 1 && h("button", { class: "next", onclick: () => s.go(k + 1) }, `Next: ${STEPS[k + 1].title}`)), own());
+    el.querySelectorAll(".stepnav").forEach(r => r.hidden = !r.children.length);
+    if (focus) { window.scrollTo(0, 0); title.focus({ preventScroll: true }); }
+  }, finish() {
+    leave();
+    progress.setStep(lesson.day, 0);
+    const reps = progress.reps(lesson.day), title = h("h2", { tabindex: "-1" }, `Day ${lesson.day} is finished`);
+    el.replaceChildren(title, h("p", {}, reps ? `You shadowed this script ${reps} ${reps === 1 ? "time" : "times"} today. ` : "", progress.focus() ? `Next time, focus on: ${progress.focus().toLowerCase()}.` : ""),
+      h("div", { class: "row" }, h("a", { class: "button primary", href: "#/" }, "Back to all days"), more.length > 0 && h("a", { class: "button", href: `#/day/${lesson.day}/more` }, "Watch a video on this topic"), h("button", { onclick: () => s.go(0) }, "Do it again")));
+    title.focus();
+  } };
+  s.go(progress.step(lesson.day), false);
+  return el;
+}
+
+function talkTab(lesson, maxSeconds, onDone) {
   const box = h("div"), done = h("button");
   const drawDone = () => { done.textContent = progress.day(lesson.day).done ? "Done. Mark as not done" : "Finish this day"; done.className = progress.day(lesson.day).done ? "" : "primary"; };
-  done.onclick = () => { progress.setDone(lesson.day, !progress.day(lesson.day).done); drawDone(); };
+  done.onclick = () => { progress.setDone(lesson.day, !progress.day(lesson.day).done); drawDone(); if (progress.day(lesson.day).done) onDone?.(); };
   drawDone();
   const rec = recorder({ label: "Record my talk", auto: false, maxSeconds, box, onresult: (take, heard) => {
     progress.practised();
@@ -291,8 +373,9 @@ function helpPage() {
     h("p", {}, "It tells you if a listener would understand each word. It does not grade your accent, stress or melody. For those, play your voice and the model voice one after the other."),
     h("p", {}, "The checker makes mistakes too. If a word is wrong once, try again. If it is wrong three times, practice that word."),
     h("h2", {}, "Every day, about 30 minutes"),
-    h("ol", {}, ["Listen twice without the script.", "Practice each sentence until most numbers are green.", "Shadow the whole script, slowly and then at normal speed.", "Give your own one-minute talk three times.", "If you have time, watch a video under More.", "Finish the day."].map(t => h("li", {}, t))),
-    h("p", {}, "On a busy day, do only the shadowing and one talk."),
+    h("p", {}, "The guided session leads you through seven steps:"),
+    h("ol", {}, STEPS.map(s => h("li", {}, h("b", {}, s.title), `, ${s.minutes} min. ${s.why}`))),
+    h("p", {}, "On a busy day, do only steps 2, 5 and 7. To practice in your own order, use “Choose a step yourself” in any day."),
     h("h2", {}, "Your data"),
     h("p", {}, "Your voice stays on this device. Videos come from YouTube, only when you press Play. Progress is saved in this browser, so your phone and your PC each keep their own. Recordings are not kept unless you save them."),
     h("h2", {}, "On your phone"),

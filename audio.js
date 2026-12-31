@@ -27,24 +27,24 @@ export const SILENT = 0.002; // below this peak the microphone gives nothing
 const player = new Audio();
 let finish = null, blobUrl = null, turn = 0;
 export function stopPlaying() { turn++; player.pause(); finish?.(); finish = null; }
-// Resolves when the sound ends or something else starts. onTime gets the position in the original file.
+// Resolves when the sound ends (true) or something else stops it (false). onTime gets the position in the original file.
 export async function play(url, [from, to] = [0, Infinity], onTime) {
   stopPlaying();
   const mine = turn;
   const all = await loadAudio(url);
-  if (mine !== turn) return;
-  await playBlob(wav(all.subarray(from * RATE, Math.min(to * RATE, all.length)), RATE), t => onTime?.(from + t));
+  if (mine !== turn) return false;
+  return playBlob(wav(all.subarray(from * RATE, Math.min(to * RATE, all.length)), RATE), t => onTime?.(from + t));
 }
 export async function playBlob(blob, onTime) {
   stopPlaying();
   if (!recording) session("playback");
   if (blobUrl) URL.revokeObjectURL(blobUrl);
   player.src = blobUrl = URL.createObjectURL(blob);
-  const done = new Promise(r => { finish = r; player.onended = () => { finish = null; r(); }; });
+  const done = new Promise(r => { finish = () => r(false); player.onended = () => { finish = null; r(true); }; });
   let on = true;
   const tick = () => { if (on) { onTime?.(player.currentTime); requestAnimationFrame(tick); } };
   if (onTime) tick();
-  try { await player.play(); await done; } catch (e) { if (e.name !== "AbortError") throw e; } finally { on = false; }
+  try { await player.play(); return await done; } catch (e) { if (e.name !== "AbortError") throw e; return false; } finally { on = false; }
 }
 
 let recording = false;
