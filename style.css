@@ -54,6 +54,8 @@ button:disabled { opacity: .5; cursor: default; }
 .meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: .6rem 0; }
 .meter i { display: block; height: 100%; width: 0; background: var(--rec); }
 .meter.load i { background: var(--main); }
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+.card b { overflow-wrap: anywhere; }
 .pick { display: grid; gap: .4rem; } .pick select { font: inherit; min-height: 48px; width: 100%; padding: .3rem .6rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .error { background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: .7rem .9rem; }
 .dots { display: flex; gap: .3rem; flex-wrap: wrap; margin: .5rem 0; }
@@ -65,4 +67,4 @@ button:disabled { opacity: .5; cursor: default; }
 .pair { font-size: 1.3rem; font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; } .chips a { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .45rem .9rem; text-decoration: none; }
 label.check { display: flex; gap: .6rem; align-items: center; min-height: 44px; } label.check input { width: 1.25rem; height: 1.25rem; accent-color: var(--main); }
-@media (max-width: 30rem) { .tabs { gap: 0; } .tabs button { padding: .4rem .5rem; font-size: .98rem; } header { flex-wrap: nowrap; } nav { gap: 0; } nav a { font-size: .95rem; padding: .6rem .4rem; white-space: nowrap; } }
+@media (max-width: 30rem) { .tabs { gap: 0; } .tabs button { padding: .4rem .42rem; font-size: .98rem; } header { flex-wrap: nowrap; } nav { gap: 0; } nav a { font-size: .95rem; padding: .6rem .4rem; white-space: nowrap; } }

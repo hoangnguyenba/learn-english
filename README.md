@@ -37,6 +37,15 @@ Settings > Pages > Deploy from a branch > `main`, folder `/ (root)`.
 3. Run `npm run align lessons/day-21.json` (needs Node 22 and ffmpeg). It finds the time of each sentence and word, and marks words the checker cannot judge.
 4. Commit and push.
 
+## Add a video or page to a day
+
+Edit `lessons/resources.json`. The key is the day number, and `id` is the part after `v=` in a YouTube link:
+
+    "21": [
+     {"type": "video", "id": "y47b6-CvG1w", "title": "Video title", "by": "Channel name"},
+     {"type": "page", "url": "https://example.com/article", "title": "Article title", "by": "Site name"}
+    ]
+
 ## What the check can and cannot do
 
 It compares what the recognizer heard with the script, so it finds words a listener would misunderstand. It does not score accent, stress or intonation. It can also guess a word from its context, which is why the Sounds page uses “The word is …”.

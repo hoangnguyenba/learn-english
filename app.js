@@ -133,14 +133,15 @@ async function homePage() {
 
 async function dayPage(n, sentence) {
   const lesson = await json(`lessons/day-${String(n).padStart(2, "0")}.json`);
+  const more = (await json("lessons/resources.json").catch(() => ({})))[lesson.day] ?? [];
   const head = [h("h1", {}, `Day ${lesson.day}: ${lesson.title}`)];
   if (lesson.review) {
     const days = (await json("lessons/index.json")).filter(d => lesson.review.includes(d.day));
     return [head, h("p", {}, "Shadow each script once at normal speed, then repeat the two hardest."),
       h("ul", { class: "days" }, days.map(d => h("li", {}, h("a", { href: `#/day/${d.day}/shadow` }, h("span", { class: "n" }, String(d.day)), h("span", {}, d.title), h("span", { class: "soft small" }, progress.day(d.day).shadow != null ? `Best ${progress.day(d.day).shadow}%` : ""))))),
-      h("h2", {}, "Your talk"), talkTab(lesson, 600)];
+      h("h2", {}, "Your talk"), talkTab(lesson, 600), more.length > 0 && [h("h2", {}, "More to watch and read"), moreList(more)]];
   }
-  const tabs = { listen: ["Listen", listenTab], sentences: ["Sentences", l => sentencesTab(l, /^\d+$/.test(sentence) ? Number(sentence) : undefined)], shadow: ["Shadow", shadowTab], talk: ["Your talk", l => talkTab(l, 180)] };
+  const tabs = { listen: ["Listen", listenTab], sentences: ["Sentences", l => sentencesTab(l, /^\d+$/.test(sentence) ? Number(sentence) : undefined)], shadow: ["Shadow", shadowTab], talk: ["Talk", l => talkTab(l, 180)], more: ["More", () => moreList(more)] };
   const panel = h("div", { role: "tabpanel" }), bar = h("div", { class: "tabs", role: "tablist" });
   const open = id => {
     leave();
@@ -243,6 +244,24 @@ function talkTab(lesson, maxSeconds) {
     h("div", { class: "row" }, rec.btn), rec.meter), box, h("div", { class: "row" }, done));
 }
 
+// Videos and pages by other people, from lessons/resources.json. A video loads from YouTube only when you tap Play.
+function moreList(items) {
+  if (!items.length) return h("p", { class: "soft" }, "Nothing here yet. Add links for this day in lessons/resources.json.");
+  return h("div", {}, h("p", {}, "Other people on the same topic. Watch once for the idea. Then choose one minute, slow it to 0.75 in the video settings, and shadow it."),
+    items.map(it => {
+      const url = it.type === "video" ? "https://www.youtube.com/watch?v=" + encodeURIComponent(it.id) : it.url;
+      const title = h("p", {}, h("b", {}, it.title), h("br"), h("span", { class: "soft small" }, it.by));
+      const link = (text, primary) => h("a", { class: "button" + (primary ? " primary" : ""), href: url, target: "_blank", rel: "noopener" }, text);
+      if (it.type !== "video") return h("div", { class: "card" }, title, h("div", { class: "row" }, link("Open the page")));
+      const slot = h("div"), btn = h("button", { class: "primary", onclick: () => {
+        stopPlaying();
+        slot.replaceChildren(h("iframe", { class: "video", title: it.title, allow: "autoplay; encrypted-media; fullscreen; picture-in-picture", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin", src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(it.id)}?autoplay=1&cc_load_policy=1&cc_lang_pref=en&hl=en` }));
+        btn.remove();
+      } }, "Play here");
+      return h("div", { class: "card" }, title, slot, h("div", { class: "row" }, btn, link("Open in YouTube")));
+    }));
+}
+
 async function soundsPage(id) {
   const groups = await json("lessons/drills.json"), group = groups.find(g => g.id === id);
   if (!group) return [h("h1", {}, "Difficult sounds"), h("p", {}, "In a full sentence, the checker can sometimes guess a word from the words around it. Here it can't, so this is the stricter test."),
@@ -272,10 +291,10 @@ function helpPage() {
     h("p", {}, "It tells you if a listener would understand each word. It does not grade your accent, stress or melody. For those, play your voice and the model voice one after the other."),
     h("p", {}, "The checker makes mistakes too. If a word is wrong once, try again. If it is wrong three times, practice that word."),
     h("h2", {}, "Every day, about 30 minutes"),
-    h("ol", {}, ["Listen twice without the script.", "Practice each sentence until most numbers are green.", "Shadow the whole script, slowly and then at normal speed.", "Give your own one-minute talk three times.", "Finish the day."].map(t => h("li", {}, t))),
+    h("ol", {}, ["Listen twice without the script.", "Practice each sentence until most numbers are green.", "Shadow the whole script, slowly and then at normal speed.", "Give your own one-minute talk three times.", "If you have time, watch a video under More.", "Finish the day."].map(t => h("li", {}, t))),
     h("p", {}, "On a busy day, do only the shadowing and one talk."),
     h("h2", {}, "Your data"),
-    h("p", {}, "Your voice stays on this device. Progress is saved in this browser, so your phone and your PC each keep their own. Recordings are not kept unless you save them."),
+    h("p", {}, "Your voice stays on this device. Videos come from YouTube, only when you press Play. Progress is saved in this browser, so your phone and your PC each keep their own. Recordings are not kept unless you save them."),
     h("h2", {}, "On your phone"),
     h("p", {}, "Use “Add to Home Screen” in the browser menu. After the first check, lessons you have opened also work offline."),
     h("p", { class: "soft small" }, "Speech recognition: ", h("a", { href: "https://github.com/dkaraush/tinyasr" }, "tinyasr"), " (Apache 2.0). Voices are computer-made.")];
