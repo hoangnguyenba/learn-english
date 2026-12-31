@@ -8,7 +8,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   const store = async () => {
-    const res = await fetch(e.request);
+    const large = /\/(vendor|audio)\//.test(url.pathname);
+    const res = await (large ? fetch(e.request) : fetch(e.request.url, { cache: "no-cache" })); // never mix old and new app files
     if (res.status === 200) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {})); }
     return res;
   };

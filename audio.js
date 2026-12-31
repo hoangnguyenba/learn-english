@@ -23,6 +23,7 @@ export function wav(samples, rate) {
   return new Blob([v], { type: "audio/wav" });
 }
 
+export const SILENT = 0.002; // below this peak the microphone gives nothing
 const player = new Audio();
 let finish = null, blobUrl = null, turn = 0;
 export function stopPlaying() { turn++; player.pause(); finish?.(); finish = null; }
@@ -47,7 +48,13 @@ export async function playBlob(blob, onTime) {
 }
 
 let recording = false;
-// Returns { stop() -> { pcm (16 kHz), blob, seconds }, cancel() }. autoStop: called once you have spoken and gone quiet.
+const MIC = "shadowing-mic";
+const chosenMic = () => { try { return localStorage.getItem(MIC) || undefined; } catch { return undefined; } };
+export const chooseMic = id => { try { localStorage.setItem(MIC, id); } catch { /* private mode */ } };
+// Names are only known after the microphone has been allowed once.
+export const listMics = async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput" && d.deviceId && d.label);
+const peakOf = pcm => { let m = 0; for (const x of pcm) m = Math.max(m, Math.abs(x)); return m; };
+// Returns { mic: { id, name }, stop() -> { pcm (16 kHz), blob, seconds, peak }, cancel() }. autoStop: called once you have spoken and gone quiet.
 export async function record({ onLevel, autoStop, maxSeconds = 60, onLimit } = {}) {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser cannot record here. Open the app over https.");
   recording = true;
@@ -55,7 +62,7 @@ export async function record({ onLevel, autoStop, maxSeconds = 60, onLimit } = {
   const ctx = new AudioContext(); // before the first await, so that phones accept it as part of the tap
   let stream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, deviceId: chosenMic() } });
     await ctx.resume();
     await ctx.audioWorklet.addModule("recorder-worklet.js");
   } catch (e) {
@@ -66,19 +73,26 @@ export async function record({ onLevel, autoStop, maxSeconds = 60, onLimit } = {
       : e.name === "NotFoundError" ? "No microphone was found." : e.message);
   }
   const chunks = [], node = new AudioWorkletNode(ctx, "recorder", { numberOfOutputs: 1 });
-  let size = 0, loud = 0, quietSince = 0, fired = false;
+  let size = 0, loud = 0, quietSince = 0, fired = false, smooth = 0, floor = 1, peak = 0;
   node.port.onmessage = ({ data }) => {
     chunks.push(data); size += data.length;
     const level = Math.sqrt(data.reduce((s, x) => s + x * x, 0) / data.length), now = size / ctx.sampleRate;
-    onLevel?.(level, now);
-    if (level > 0.02) { loud += data.length / ctx.sampleRate; quietSince = now; }
+    for (const x of data) peak = Math.max(peak, Math.abs(x));
+    onLevel?.(level, now, peak);
+    // "speaking" is well above the room noise, so that quiet microphones work too
+    smooth += (level - smooth) * 0.05;
+    if (now > 0.3) floor = Math.min(floor, smooth);
+    if (level > Math.min(0.02, Math.max(0.003, floor * 4))) { loud += data.length / ctx.sampleRate; quietSince = now; }
     if (fired) return;
     if (now > maxSeconds) { fired = true; (onLimit ?? autoStop)?.(); }
     else if (autoStop && loud > 0.25 && now - quietSince > 1.6) { fired = true; autoStop(); }
   };
-  ctx.createMediaStreamSource(stream).connect(node).connect(ctx.destination); // the node outputs silence
-  const close = () => { recording = false; node.port.onmessage = null; stream.getTracks().forEach(t => t.stop()); return ctx.close(); };
+  const source = ctx.createMediaStreamSource(stream), track = stream.getAudioTracks()[0];
+  source.connect(node).connect(ctx.destination); // the node outputs silence
+  const close = () => { recording = false; source.disconnect(); // (also keeps the source alive until now: some browsers drop unused ones)
+    node.port.onmessage = null; stream.getTracks().forEach(t => t.stop()); return ctx.close(); };
   return {
+    mic: { id: track.getSettings().deviceId, name: track.label || "default microphone" },
     cancel: close,
     async stop() {
       const rate = ctx.sampleRate;
@@ -86,13 +100,15 @@ export async function record({ onLevel, autoStop, maxSeconds = 60, onLimit } = {
       const all = new Float32Array(size);
       let at = 0;
       for (const c of chunks) { all.set(c, at); at += c.length; }
-      if (!size) return { pcm: all, blob: null, seconds: 0 };
+      if (!size) return { pcm: all, blob: null, seconds: 0, peak: 0 };
       const off = new OfflineAudioContext(1, Math.ceil(size * 16000 / rate), 16000), src = off.createBufferSource();
       src.buffer = off.createBuffer(1, size, rate);
       src.buffer.copyToChannel(all, 0);
       src.connect(off.destination); src.start();
       const pcm = (await off.startRendering()).getChannelData(0);
-      return { pcm, blob: wav(pcm, 16000), seconds: size / rate };
+      const top = peakOf(pcm);
+      if (top > SILENT && top < 0.25) for (let i = 0; i < pcm.length; i++) pcm[i] *= 0.5 / top; // a quiet microphone
+      return { pcm, blob: wav(pcm, 16000), seconds: size / rate, peak: top };
     },
   };
 }

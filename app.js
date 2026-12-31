@@ -1,4 +1,4 @@
-import { play, playBlob, stopPlaying, record } from "./audio.js";
+import { play, playBlob, stopPlaying, record, listMics, chooseMic, SILENT } from "./audio.js";
 import { compare, hint, soundsSame } from "./score.js";
 import { progress } from "./progress.js";
 
@@ -46,37 +46,49 @@ async function transcribeInto(box, pcm) {
 }
 
 // ---- recording button ----
+async function micPicker(current) {
+  const mics = await listMics().catch(() => []);
+  if (mics.length < 2) return h("p", { class: "small" }, "Check that the microphone is not muted, on the device itself and in the system sound settings.");
+  const pick = h("select", { onchange: () => chooseMic(pick.value) }, mics.map(m => h("option", { value: m.deviceId, selected: m.deviceId === current?.id }, m.label)));
+  return h("label", { class: "pick" }, "Choose another microphone, then record again:", pick);
+}
+const silent = async (mic, box) => box.replaceChildren(h("div", { class: "error", role: "alert" },
+  h("p", {}, `No sound came from “${mic.name}”. It may be muted, or it may be the wrong microphone.`), await micPicker(mic)));
 let active = null; // the recording in progress
 function recorder({ label = "Record", auto = true, maxSeconds = 30, onstart, onresult, box }) {
-  const bar = h("i"), meter = h("div", { class: "meter", hidden: true }, bar), time = h("span");
+  const bar = h("i"), note = h("p", { class: "soft small", role: "status" }), meter = h("div", { hidden: true }, h("div", { class: "meter" }, bar), note), time = h("span");
   const btn = h("button", { class: "rec" }, label);
   let busy = false;
   const idle = () => { btn.replaceChildren(label); meter.hidden = true; busy = false; btn.disabled = false; };
-  async function stop() {
-    if (!active || busy) return;
+  async function stop(only) {
+    if (!active || busy || (only && only !== active)) return; // `only`: a late timer must not stop a newer recording
     busy = true; btn.disabled = true;
     const r = active; active = null;
     stopPlaying();
     try {
       const take = await r.stop();
-      const peak = take.pcm.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
-      if (take.seconds < 0.4 || peak < 0.01) throw new Error("I could not hear anything. Move closer to the microphone and try again.");
+      if (!take.seconds) throw new Error("The browser did not start the recording. Reload the page and try again.");
+      if (take.seconds < 0.4) throw new Error("That was too short. Press Record, speak, and then press Stop.");
+      if (take.peak < SILENT) { await silent(r.mic, box); return idle(); }
       const heard = await transcribeInto(box, take.pcm);
       if (btn.isConnected) await onresult(take, heard);
     } catch (e) { showError(box, e); }
     idle();
   }
   btn.onclick = async () => {
-    if (active) return stop();
+    if (active) return stop(active);
     if (busy) return;
     busy = true;
     stopPlaying(); box.replaceChildren(); checker();
     try {
-      const r = await record({ maxSeconds, autoStop: auto ? stop : null, onLimit: stop, onLevel: (l, t) => { bar.style.width = Math.min(100, l * 500) + "%"; time.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`; } });
+      let r;
+      r = await record({ maxSeconds, autoStop: auto ? () => stop(r) : null, onLimit: () => stop(r), onLevel: (l, t, peak) => {
+        if (r) note.textContent = t > 3 && peak < SILENT ? `No sound from “${r.mic.name}”. Press Stop to choose another microphone.` : `Microphone: ${r.mic.name}`;
+        bar.style.width = Math.min(100, l * 500) + "%"; time.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`; } });
       if (!btn.isConnected) { r.cancel(); return; } // the page changed while the browser asked for permission
       active = r; busy = false; meter.hidden = false;
       btn.replaceChildren("Stop ", time);
-      onstart?.(stop);
+      onstart?.(() => stop(r));
     } catch (e) { showError(box, e); idle(); }
   };
   return { btn, meter };
